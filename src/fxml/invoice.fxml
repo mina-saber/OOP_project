@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.pos.controller.InvoiceController"
+      spacing="15" styleClass="root" style="-fx-padding: 10; -fx-background-color: #111827;">
+
+    <Label text="Invoice Management" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+    <!-- Search bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by invoice number..." prefWidth="300" onAction="#handleSearch"/>
+        <Button text="Search" styleClass="button" onAction="#handleSearch"/>
+    </HBox>
+
+    <!-- Invoice table -->
+    <TableView fx:id="invoiceTable" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+        <columns>
+            <TableColumn fx:id="colInvNum" text="Invoice #" prefWidth="150"/>
+            <TableColumn fx:id="colCashier" text="Cashier" prefWidth="150"/>
+            <TableColumn fx:id="colAmount" text="Amount" prefWidth="100"/>
+            <TableColumn fx:id="colPayment" text="Payment" prefWidth="80"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+            <TableColumn fx:id="colActions" text="Actions" minWidth="180" prefWidth="200" maxWidth="250"/>
+        </columns>
+    </TableView>
+</VBox>

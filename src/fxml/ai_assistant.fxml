@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pos.controller.AIAssistantController"
+      style="-fx-padding: 20; -fx-background-color: #111827;"
+      maxWidth="Infinity" maxHeight="Infinity">
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label text="Smart Business Assistant" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Powered by Gemini AI" style="-fx-text-fill: #10b981; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <!-- Chat Area -->
+    <ScrollPane fx:id="chatScroll" VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background: #1f2937; -fx-background-color: #1f2937; -fx-border-color: #374151; -fx-border-radius: 8;">
+        <VBox fx:id="chatArea" spacing="15" style="-fx-padding: 15; -fx-background-color: #1f2937;">
+            <!-- Chat bubbles will be injected here dynamically -->
+        </VBox>
+    </ScrollPane>
+
+    <!-- Loading Indicator -->
+    <HBox fx:id="loadingBox" alignment="CENTER_LEFT" visible="false" managed="false">
+        <Label text="Assistant is thinking..." style="-fx-text-fill: #9ca3af; -fx-font-style: italic;"/>
+    </HBox>
+
+    <!-- Suggested Commands -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Suggestions:" style="-fx-text-fill: #9ca3af;"/>
+        <Button text="Sales Today" styleClass="button" onAction="#handleCommandSalesToday"/>
+        <Button text="Low Stock" styleClass="button" onAction="#handleCommandLowStock"/>
+        <Button text="Daily Revenue" styleClass="button" onAction="#handleCommandRevenue"/>
+        <Button text="Top Cashier" styleClass="button" onAction="#handleCommandTopCashier"/>
+        <Button text="Monthly Report" styleClass="button-primary" onAction="#handleCommandMonthlyReport"/>
+    </HBox>
+
+    <!-- Input Area -->
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="messageInput" promptText="Ask about sales, stock, reports, or products..."
+                   HBox.hgrow="ALWAYS" styleClass="text-field" onAction="#handleSendMessage" prefHeight="40"/>
+        <Button text="Send" styleClass="button-primary" onAction="#handleSendMessage" prefHeight="40" prefWidth="100"/>
+    </HBox>
+
+</VBox>
